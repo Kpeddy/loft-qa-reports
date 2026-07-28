@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOFT Mobile — Android PROD Sanity Reports</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --txt:#e6e8ec; --muted:#9aa3b2;
+          --red:#ff5c5c; --amber:#ffb84d; --green:#4dd08a; --blue:#5ca8ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+         font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:860px; margin:0 auto; padding:40px 20px 80px; }
+  h1 { font-size:26px; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 28px; }
+  .card { display:block; background:var(--card); border:1px solid var(--line); border-radius:12px;
+          padding:18px 20px; margin:14px 0; text-decoration:none; color:inherit; transition:border-color .15s, transform .1s; }
+  .card:hover { border-color:var(--blue); transform:translateY(-2px); }
+  .card h2 { margin:0 0 6px; font-size:17px; color:var(--blue); }
+  .card p { margin:0; color:var(--muted); font-size:13.5px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+  .pill { padding:2px 9px; border-radius:20px; font-size:11.5px; font-weight:600; }
+  .p{background:#173a29;color:var(--green)} .f{background:#3a1d1d;color:var(--red)} .s{background:#3a3320;color:var(--amber)}
+  .lbl { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.05em; margin:26px 0 4px; }
+  code { background:#11141a; padding:1px 5px; border-radius:4px; font-size:12.5px; color:#cbd3e1; }
+  footer { color:var(--muted); font-size:12px; margin-top:34px; border-top:1px solid var(--line); padding-top:14px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>LOFT Mobile — Android PROD Sanity</h1>
+  <p class="sub">Failure-analysis reports &amp; run comparison · app <code>bs://13a5251a…cc21</code> · env <code>prodUS</code> · Pixel 10 Pro (Android 16)</p>
+
+  <div class="lbl">Overview</div>
+  <a class="card" href="dashboard.html">
+    <h2>📊 Dashboard</h2>
+    <p>KPIs and trend across runs, transition counts (fixed / still-failing / stable), and remaining failures by root cause.</p>
+  </a>
+  <a class="card" href="run_comparison.html">
+    <h2>🔀 Per-test comparison — 15:01 vs 17:31</h2>
+    <p>All 25 tests side by side: pass→pass, fixed, still-failing — with error type and screenshot for each failed side.</p>
+  </a>
+
+  <div class="lbl">Individual runs</div>
+  <a class="card" href="failure_analysis.html">
+    <h2>Run 1 — 24 Jul, 15:01:42</h2>
+    <div class="row"><span class="pill p">8 pass</span><span class="pill f">16 fail</span><span class="pill s">1 skip</span></div>
+    <p style="margin-top:8px">Resident-login credential failures dominate (12 of 16).</p>
+  </a>
+  <a class="card" href="failure_analysis_173129.html">
+    <h2>Run 2 — 24 Jul, 17:31:29</h2>
+    <div class="row"><span class="pill p">12 pass</span><span class="pill f">12 fail</span><span class="pill s">1 skip</span></div>
+    <p style="margin-top:8px">Credentials fixed (+4); new Chrome <code>url_bar</code> WebView-degradation signature on one device session.</p>
+  </a>
+  <a class="card" href="failure_analysis_184849.html">
+    <h2>Run 3 — 28 Jul, 18:48:49 <span class="pill p" style="margin-left:6px">latest</span></h2>
+    <div class="row"><span class="pill p">14 pass</span><span class="pill f">11 fail</span><span class="pill s">0 skip</span></div>
+    <p style="margin-top:8px">Station-select fixed &amp; skip gone; new Payment Center "balance did not load" failure.</p>
+  </a>
+
+  <footer>
+    Generated from TestNG/Appium run logs. Screenshots are embedded (self-contained pages). Trend: 32% → 48% → 56% pass rate.
+  </footer>
+</div>
+</body>
+</html>
