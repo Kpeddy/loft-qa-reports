@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>manualtest — Failure Analysis (no failures)</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --txt:#e6e8ec; --muted:#9aa3b2;
+          --red:#ff5c5c; --amber:#ffb84d; --green:#4dd08a; --blue:#5ca8ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+         font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 80px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:34px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  .nav { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 6px; }
+  .nav a { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 14px; text-decoration:none; color:var(--blue); font-size:13px; }
+  .nav a:hover { border-color:var(--blue); }
+  .kpis { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 8px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 18px; min-width:104px; }
+  .kpi .n { font-size:26px; font-weight:700; } .kpi .l { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .n.red{color:var(--red)} .n.green{color:var(--green)} .n.amber{color:var(--amber)}
+  .delta { font-size:12px; color:var(--muted); margin-top:2px; } .up{color:var(--green)}
+  .callout { background:#20242e; border-left:4px solid var(--blue); border-radius:8px; padding:14px 16px; margin:14px 0; }
+  .callout b { color:var(--blue); }
+  .win { border-left-color:var(--green); } .win b{ color:var(--green); }
+  .warn { border-left-color:var(--amber); } .warn b{ color:var(--amber); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; font-size:13.5px; }
+  th { background:#1e222b; color:var(--muted); text-transform:uppercase; font-size:11px; letter-spacing:.04em; }
+  tr:last-child td { border-bottom:none; }
+  code { background:#11141a; padding:1px 5px; border-radius:4px; font-size:12.5px; color:#cbd3e1; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:20px; font-size:11px; font-weight:600; white-space:nowrap; }
+  .tag.A{background:#3a1d1d;color:var(--red)} .tag.B{background:#1d2e3a;color:var(--blue)}
+  .tag.OK{background:#1d3a2a;color:var(--green)}
+  .grp { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:16px 0; }
+  .grp h3 { margin:0 0 6px; font-size:16px; }
+  .grp .why { color:var(--muted); margin:8px 0 14px; }
+  .shots { display:flex; gap:12px; flex-wrap:wrap; }
+  .shot { width:150px; }
+  .shot img { width:150px; height:auto; border:1px solid var(--line); border-radius:8px; display:block; background:#000; cursor:zoom-in; transition:transform .1s; }
+  .shot img:hover { transform:scale(1.03); border-color:var(--blue); }
+  .shot .cap { font-size:11px; color:var(--muted); margin-top:4px; }
+  .fix { color:var(--green); font-weight:600; }
+  ul.tests { margin:6px 0 0; padding-left:18px; } ul.tests li { margin:2px 0; font-size:13.5px; }
+  .note { color:var(--muted); font-size:12.5px; margin-top:8px; }
+  .empty { text-align:center; color:var(--muted); padding:26px 10px; }
+  .empty .big { font-size:34px; color:var(--green); display:block; margin-bottom:6px; }
+  #lb { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:1000; cursor:zoom-out; }
+  #lb.open { display:flex; } #lb img { max-width:94vw; max-height:94vh; border-radius:6px; }
+  #lb .x { position:fixed; top:16px; right:22px; color:#fff; font-size:34px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>manualtest — Failure Analysis</h1>
+  <p class="sub">Suite: <b>manualtest</b> · single-test run · log excerpt supplied: one summary line only (<code>Total tests run: 1, Passes: 1, Failures: 0, Skips: 0</code>)</p>
+  <div class="nav"><a href="dashboard.html">Dashboard</a><a href="failure_analysis.html">Previous failure analysis</a></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">1</div><div class="l">Total</div></div>
+    <div class="kpi"><div class="n green">1</div><div class="l">Passed</div></div>
+    <div class="kpi"><div class="n red">0</div><div class="l">Failed</div></div>
+    <div class="kpi"><div class="n amber">0</div><div class="l">Skipped</div></div>
+    <div class="kpi"><div class="n green">100%</div><div class="l">Pass rate</div><div class="delta up">1 / 1 green</div></div>
+  </div>
+
+  <div class="callout win">
+    <b>Nothing to triage.</b> The run reported <code>Total tests run: 1, Passes: 1, Failures: 0, Skips: 0</code>. Passes + failures + skips = 1 = total, so the tally reconciles exactly. There are <b>no failing tests</b>, therefore no <code>class:line</code> references, no root-cause groups and no fixes to propose for this run.
+  </div>
+
+  <div class="callout warn">
+    <b>Log depth caveat.</b> The supplied log contains only the final TestNG-style tally — no test name, no suite/thread/device banner, no timestamps, no stack traces and <b>no screenshot UUID paths</b>. Consequently the sections below are deliberately empty rather than inferred: naming a test or an artifact here would be fabrication, not analysis.
+  </div>
+
+  <h2>All failures (0)</h2>
+  <table>
+    <thead><tr><th>#</th><th>Test</th><th>Class : line</th><th>Cat</th><th>Failure</th></tr></thead>
+    <tbody>
+      <tr><td colspan="5"><div class="empty"><span class="big">✓</span>No failing tests in this run — nothing to list.</div></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Skips (0)</h2>
+  <table>
+    <thead><tr><th>#</th><th>Test</th><th>Reason</th></tr></thead>
+    <tbody>
+      <tr><td colspan="3"><div class="empty">No skipped tests. No DataProvider / configuration-failure cascade observed in the tally.</div></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Root-cause groups</h2>
+  <div class="grp">
+    <h3><span class="tag OK">CLEAN</span> &nbsp;No failure groups</h3>
+    <p class="why">Grouping requires at least one failure with a stack trace or assertion message. With <code>Failures: 0</code> there is nothing to cluster, so no category tags (A / B / …) are assigned for this run.</p>
+    <p><span class="fix">Action:</span> none required. If this <code>manualtest</code> run was intended as a smoke check before a larger suite, proceed to the full suite; carry forward the open items from the previous analysis (resident-login retry hardening, category-picker locator, Payment Center balance wait) since a 1-test run does not exercise them.</p>
+  </div>
+
+  <h2>Evidence screenshots</h2>
+  <div class="grp">
+    <p class="why">No <code>screenshots1/&lt;uuid&gt;.png</code> paths were printed anywhere in the supplied log, and no failure occurred that would normally trigger a capture. This gallery is therefore intentionally empty — no placeholder or borrowed images are shown.</p>
+    <div class="shots">
+      <div class="empty" style="width:100%">No screenshot artifacts referenced in the log for this run.</div>
+    </div>
+    <p class="note">Attribution note (kept for consistency with prior reports): when failures <em>do</em> occur, screenshot→test attribution is <b>best-effort</b>. UUID-named files are printed to interleaved stdout across parallel threads, so an image can only be tied to a test by its position relative to the surrounding trace. Pass/fail counts and <code>class:line</code> references are reliable; image pairing is not guaranteed. In this run the question is moot — there are zero images and zero failures.</p>
+  </div>
+
+  <h2>Other notes</h2>
+  <div class="grp">
+    <p><b>What is verifiable:</b> exactly one test executed and it passed. Totals are internally consistent (1 = 1 + 0 + 0).</p>
+    <p><b>What is not verifiable from this log:</b> the test's fully-qualified name and line numbers, the target environment / build / device, run duration, thread count, and whether any soft assertions or retries were involved. None of that is present in the excerpt.</p>
+    <p><b>Recommendation for future runs:</b> emit the per-test <code>PASSED/FAILED: &lt;Class&gt;.&lt;method&gt;</code> lines and the run banner (suite name, run id, app/build, env, thread count) alongside the tally, and keep printing the <code>screenshots1/&lt;uuid&gt;.png</code> path immediately after each failure trace on the same thread. That single change is what makes automated class:line extraction and screenshot attribution reliable instead of best-effort.</p>
+  </div>
+
+  <p class="note" style="margin-top:22px">⚠︎ Open this file from the repo root so any <code>screenshots1/…</code> images would resolve — though this run references none. Counts in this report are taken verbatim from the run log; no failure, cause, test name or artifact has been inferred.</p>
+
+</div>
+<div id="lb"><span class="x">&times;</span><img alt="full"></div>
+<script>
+  (function(){
+    var lb=document.getElementById('lb'), big=lb.querySelector('img');
+    document.querySelectorAll('.shot img').forEach(function(im){
+      im.addEventListener('click', function(){ big.src=im.src; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', function(){ lb.classList.remove('open'); big.src=''; });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ lb.classList.remove('open'); big.src=''; } });
+  })();
+</script>
+</body>
+</html>
