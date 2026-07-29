@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>manualtest — Failure Analysis (no failures)</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --txt:#e6e8ec; --muted:#9aa3b2;
+          --red:#ff5c5c; --amber:#ffb84d; --green:#4dd08a; --blue:#5ca8ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt);
+         font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:1100px; margin:0 auto; padding:28px 20px 80px; }
+  h1 { font-size:24px; margin:0 0 4px; }
+  h2 { font-size:19px; margin:34px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  .nav { display:flex; gap:10px; flex-wrap:wrap; margin:12px 0 6px; }
+  .nav a { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:8px 14px; text-decoration:none; color:var(--blue); font-size:13px; }
+  .nav a:hover { border-color:var(--blue); }
+  .kpis { display:flex; gap:12px; flex-wrap:wrap; margin:16px 0 8px; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:12px 18px; min-width:104px; }
+  .kpi .n { font-size:26px; font-weight:700; } .kpi .l { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .n.red{color:var(--red)} .n.green{color:var(--green)} .n.amber{color:var(--amber)}
+  .delta { font-size:12px; color:var(--muted); margin-top:2px; } .up{color:var(--green)}
+  .callout { background:#20242e; border-left:4px solid var(--blue); border-radius:8px; padding:14px 16px; margin:14px 0; }
+  .callout b { color:var(--blue); }
+  .win { border-left-color:var(--green); } .win b{ color:var(--green); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  th,td { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; font-size:13.5px; }
+  th { background:#1e222b; color:var(--muted); text-transform:uppercase; font-size:11px; letter-spacing:.04em; }
+  tr:last-child td { border-bottom:none; }
+  code { background:#11141a; padding:1px 5px; border-radius:4px; font-size:12.5px; color:#cbd3e1; }
+  .tag { display:inline-block; padding:2px 8px; border-radius:20px; font-size:11px; font-weight:600; white-space:nowrap; }
+  .tag.A{background:#3a1d1d;color:var(--red)} .tag.B{background:#1d2e3a;color:var(--blue)}
+  .tag.OK{background:#173226;color:var(--green)}
+  .grp { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:16px 0; }
+  .grp h3 { margin:0 0 6px; font-size:16px; }
+  .grp .why { color:var(--muted); margin:8px 0 14px; }
+  .shots { display:flex; gap:12px; flex-wrap:wrap; }
+  .shot { width:150px; }
+  .shot img { width:150px; height:auto; border:1px solid var(--line); border-radius:8px; display:block; background:#000; cursor:zoom-in; transition:transform .1s; }
+  .shot img:hover { transform:scale(1.03); border-color:var(--blue); }
+  .shot .cap { font-size:11px; color:var(--muted); margin-top:4px; }
+  .fix { color:var(--green); font-weight:600; }
+  ul.tests { margin:6px 0 0; padding-left:18px; } ul.tests li { margin:2px 0; font-size:13.5px; }
+  .note { color:var(--muted); font-size:12.5px; margin-top:8px; }
+  #lb { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:1000; cursor:zoom-out; }
+  #lb.open { display:flex; } #lb img { max-width:94vw; max-height:94vh; border-radius:6px; }
+  #lb .x { position:fixed; top:16px; right:22px; color:#fff; font-size:34px; cursor:pointer; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>manualtest — Failure Analysis</h1>
+  <p class="sub">Suite: <b>manualtest</b> · Source: single-line console tally only · No run id / app id / env / thread count printed in the supplied log</p>
+  <div class="nav"><a href="dashboard.html">Dashboard</a><a href="failure_analysis.html">Previous failure analysis</a></div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="n">1</div><div class="l">Total</div></div>
+    <div class="kpi"><div class="n green">1</div><div class="l">Passed</div></div>
+    <div class="kpi"><div class="n red">0</div><div class="l">Failed</div></div>
+    <div class="kpi"><div class="n amber">0</div><div class="l">Skipped</div></div>
+    <div class="kpi"><div class="n green">100%</div><div class="l">Pass rate</div><div class="delta">1 / 1</div></div>
+  </div>
+
+  <div class="callout win">
+    <b>Nothing to analyse — the run is clean.</b> The entire log for this run is the final tally line
+    <code>Total tests run: 1, Passes: 1, Failures: 0, Skips: 0</code>. There are <b>zero failures</b> and <b>zero skips</b>,
+    so there is no stack trace, no <code>Class:line</code> reference, and no root-cause grouping to produce.
+  </div>
+  <div class="callout">
+    <b>Coverage warning.</b> A one-test run is a smoke check, not a sanity suite. A 100% pass rate here says only that a single
+    scenario executed end-to-end; it carries no signal about login, packages, service requests, or any other module.
+    Treat this as "the harness starts and one test can drive the app", nothing more.
+  </div>
+
+  <h2>Failures (0)</h2>
+  <table>
+    <thead><tr><th>#</th><th>Test</th><th>Class : line</th><th>Cat</th><th>Failure</th></tr></thead>
+    <tbody>
+      <tr><td>—</td><td colspan="4">No failing tests in this run. Nothing was reported as <code>FAILED</code> or <code>SKIPPED</code> by the runner.</td></tr>
+    </tbody>
+  </table>
+
+  <h2><span class="tag OK">✓</span> &nbsp;Root-cause groups — none</h2>
+  <div class="grp">
+    <h3>No defect clusters this run</h3>
+    <p class="why">Grouping requires at least one failure with an exception type, a failing frame (<code>Page.method(:line)</code>) and a
+    test entry point (<code>TestClass:line</code>). The log supplies none of these, so no group — and therefore no fix — can be
+    honestly derived. Any grouping invented here would be fabrication.</p>
+    <p><span class="fix">Action:</span> none required for defects. If you expected failures, verify you pointed the analyser at the
+    right log — see "Log completeness" below.</p>
+  </div>
+
+  <h2>Evidence screenshots</h2>
+  <div class="grp">
+    <h3>No screenshot UUIDs were printed</h3>
+    <p class="why">The exemplar report references failure evidence as <code>screenshots1/&lt;uuid&gt;.png</code>, pulled from UUID paths the
+    framework prints next to each failure. This log contains <b>no UUID paths at all</b> — consistent with a run that had no
+    failures, since the screenshot hook typically fires on <code>onTestFailure</code>. No images are embedded because embedding
+    arbitrary files from <code>screenshots1/</code> would be guesswork, not evidence.</p>
+    <div class="shots">
+      <!-- intentionally empty: no <img src="screenshots1/<uuid>.png"> available in this log -->
+    </div>
+    <p class="note">Attribution caveat (carried forward): when this suite <i>does</i> fail under parallel threads, screenshot→test
+    mapping is best-effort — UUID filenames land in interleaved stdout and can be misattributed across threads. Statuses and
+    error line references remain reliable; image captions do not.</p>
+  </div>
+
+  <h2>Log completeness</h2>
+  <div class="grp">
+    <p><b>What the log actually contains.</b> One line: <code>Total tests run: 1, Passes: 1, Failures: 0, Skips: 0</code>.
+    The arithmetic reconciles exactly (1 = 1 + 0 + 0), so the tally is internally consistent and the counts above are taken
+    directly from it rather than inferred.</p>
+    <p><b>What is missing.</b> Test name, test class, package, timestamps, device/emulator or browser identity, environment
+    (<code>prod</code>/<code>stage</code>), thread count, suite XML name, and per-test durations are all absent. That means this
+    report cannot name the passing test, cannot state where it lives, and cannot compare against a prior run.</p>
+    <p><b>If you expected failures.</b> Three common causes of a "1 passed" tally: (1) the TestNG/JUnit suite XML filtered to a
+    single method or group; (2) a <code>@BeforeSuite</code> bailed early so most tests were never registered (though that
+    usually surfaces as skips, and skips are 0 here); (3) the analyser was pointed at a scratch/manual run
+    (the suite is literally named <b>manualtest</b>) instead of the nightly log.</p>
+    <p><span class="fix">Recommended next step:</span> re-run the full suite with the real suite XML and enable verbose listener
+    output (<code>-Dtestng.verbose=2</code> or equivalent) so that per-test PASSED/FAILED lines, stack traces, and screenshot
+    UUID paths are emitted — those are the inputs this report needs to be useful.</p>
+  </div>
+
+  <p class="note" style="margin-top:22px">⚠︎ This document is generated strictly from the supplied log. No failures, classes,
+  line numbers, or screenshot paths have been inferred or invented. Open from the repo root
+  (<code>ab_test_automation/</code>) so any future <code>screenshots1/…</code> references resolve.</p>
+
+</div>
+<div id="lb"><span class="x">&times;</span><img alt="full"></div>
+<script>
+  (function(){
+    var lb=document.getElementById('lb'), big=lb.querySelector('img');
+    document.querySelectorAll('.shot img').forEach(function(im){
+      im.addEventListener('click', function(){ big.src=im.src; lb.classList.add('open'); });
+    });
+    lb.addEventListener('click', function(){ lb.classList.remove('open'); big.src=''; });
+    document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ lb.classList.remove('open'); big.src=''; } });
+  })();
+</script>
+</body>
+</html>
