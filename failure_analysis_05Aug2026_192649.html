@@ -26,6 +26,21 @@ header.top .sub{color:var(--fg2);font-size:14px}
 .tile .n{font-size:32px;font-weight:650;line-height:1.1;font-variant-numeric:tabular-nums}
 .tile .l{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--fg3);margin-top:4px}
 .tile.p .n{color:var(--pass)} .tile.f .n{color:var(--fail)} .tile.s .n{color:var(--skip)} .tile.i .n{color:var(--info)}
+.tile.clickable{cursor:pointer;transition:border-color .15s,transform .15s}
+.tile.clickable:hover{border-color:var(--info);transform:translateY(-2px)}
+#testListModal{position:fixed;inset:0;background:rgba(3,6,10,.82);display:none;align-items:center;justify-content:center;z-index:100;padding:24px}
+#testListModal.on{display:flex}
+#testListModal .panel{background:var(--card);border:1px solid var(--line);border-radius:14px;max-width:640px;width:100%;max-height:80vh;overflow:auto;padding:0}
+#testListModal .panel .hd{padding:18px 22px;border-bottom:1px solid var(--line);background:var(--card2);display:flex;align-items:baseline;gap:10px;position:sticky;top:0}
+#testListModal .panel .hd h3{margin:0;font-size:16px}
+#testListModal .panel .hd .close{margin-left:auto;font-size:24px;color:var(--fg3);cursor:pointer;line-height:1}
+#testListModal .panel .hd .close:hover{color:#fff}
+#testListModal .panel .bd{padding:8px 0}
+#testListModal .panel ul{list-style:none;margin:0;padding:0}
+#testListModal .panel ul li{padding:11px 22px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:13px;display:flex;justify-content:space-between;gap:12px}
+#testListModal .panel ul li:last-child{border-bottom:0}
+#testListModal .panel ul li .cls{color:var(--fg3);font-size:11.5px;white-space:nowrap}
+#testListModal .panel .gap-note{margin:0;padding:13px 22px;font-size:12.5px;color:var(--fg2);background:#1b1a12;border-top:1px solid var(--line2)}
 .bar{height:8px;border-radius:5px;overflow:hidden;display:flex;background:var(--line);margin:-6px 0 28px}
 .bar i{display:block;height:100%}
 h2{font-size:19px;margin:34px 0 14px;padding-bottom:9px;border-bottom:1px solid var(--line)}
@@ -97,15 +112,15 @@ footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-si
 
 <div class="tiles">
   <div class="tile i"><div class="n">25</div><div class="l">Tests run (TestNG)</div></div>
-  <div class="tile p"><div class="n">21</div><div class="l">Passed (TestNG)</div></div>
-  <div class="tile f"><div class="n">3</div><div class="l">Failed (TestNG)</div></div>
-  <div class="tile s"><div class="n">1</div><div class="l">Skipped</div></div>
-  <div class="tile"><div class="n">1</div><div class="l">Configuration failure</div></div>
-  <div class="tile"><div class="n">10</div><div class="l">Traceable executions</div></div>
+  <div class="tile"><div class="n">84.0%</div><div class="l">Pass rate</div></div>
+  <div class="tile p clickable" data-category="passed"><div class="n">21</div><div class="l">Passed (click to view)</div></div>
+  <div class="tile f clickable" data-category="failed"><div class="n">3</div><div class="l">Failed (click to view)</div></div>
+  <div class="tile clickable" data-category="configFailed"><div class="n">1</div><div class="l">Config failure (click to view)</div></div>
+  <div class="tile s clickable" data-category="skipped"><div class="n">1</div><div class="l">Skipped (click to view)</div></div>
 </div>
 <div class="bar"><i style="width:84%;background:var(--pass)"></i><i style="width:12%;background:var(--fail)"></i><i style="width:4%;background:var(--skip)"></i></div>
 
-<div class="note"><b>Same two-count situation as the previous report, same root cause.</b> TestNG's tally says 25 tests ran; only <b>10</b> have a visible <code>method.getName()</code> banner with real steps and an outcome in this log. The other 15 either belong to the RC-1 cascade below or are bare <code>onTestStart</code> markers with no body — Extent reporting is still <code>null</code> for this run. This report analyzes the 10 traceable executions plus the one configuration failure.</div>
+<div class="note"><b>Same two-count situation as the previous report, same root cause.</b> TestNG's tally says 25 tests ran; only <b>10</b> have a visible <code>method.getName()</code> banner with real steps and an outcome in this log. The other 15 either belong to the RC-1 cascade below or are bare <code>onTestStart</code> markers with no body — Extent reporting is still <code>null</code> for this run. This report analyzes the 10 traceable executions plus the one configuration failure. Click the tiles above to see exactly which test names are known for each bucket — the Passed and Config Failure tiles list real names; Failed and Skipped are honestly unresolved (see why in each modal).</div>
 
 <h2>Executed tests (traceable in this log)</h2>
 <table>
@@ -239,6 +254,15 @@ Spring context is null in DataProvider — initializing via beforeSuite()...
 </div>
 
 <div id="lb"><span class="x">&times;</span><img alt="Evidence screenshot"><div class="cap"></div></div>
+
+<div id="testListModal">
+  <div class="panel">
+    <div class="hd"><h3 id="modalTitle"></h3><span class="close">&times;</span></div>
+    <div class="bd"><ul id="modalList"></ul></div>
+    <p class="gap-note" id="modalGapNote" style="display:none"></p>
+  </div>
+</div>
+
 <script>
 (function(){
   var lb=document.getElementById('lb'),img=lb.querySelector('img'),cap=lb.querySelector('.cap');
@@ -250,10 +274,86 @@ Spring context is null in DataProvider — initializing via beforeSuite()...
       lb.classList.add('on');
     });
   });
-  function close(){lb.classList.remove('on');img.removeAttribute('src');}
-  lb.addEventListener('click',function(e){if(e.target!==img)close();});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  function closeLb(){lb.classList.remove('on');img.removeAttribute('src');}
+  lb.addEventListener('click',function(e){if(e.target!==img)closeLb();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLb();closeModal();}});
 })();
+
+// Known test names per bucket, hand-mapped from the raw log. TestNG's own tally (21/3/1/1)
+// is authoritative for counts; only "passed" and "configFailed" have real names below because
+// Extent reporting was off for this run and the log prints no method name for the other two.
+var TEST_BUCKETS = {
+  passed: {
+    title: "Passed — 21 (TestNG), 10 named in this log",
+    tests: [
+      {name:"testThatResidentCanLoginToLoftApp", cls:"LoginTests"},
+      {name:"testThatStaffAdminUserCanLoginToLoftApp", cls:"LoginTests"},
+      {name:"testThatStaffStandardUserCanLoginToLoftApp", cls:"LoginTests"},
+      {name:"testThatStaffLimitedUserCanLoginToLoftApp", cls:"LoginTests"},
+      {name:"testThatULStaffUserCanLoginToLoftApp", cls:"LoginTests"},
+      {name:"testThatULEntUserCanLoginToLoftApp", cls:"LoginTests"},
+      {name:"testThatABEntUserCanLoginToLoftApp", cls:"LoginTests"},
+      {name:"testThatResidentContainsBottomNavigationTabs", cls:"BottomNavTests"},
+      {name:"testToNavigateServicesFromDashboardStaff", cls:"P2.DashboardTests"},
+      {name:"testThatResidentRedirectsToCommunityModuleFromTabMenu", cls:"BottomNavTests"}
+    ],
+    gapNote: "11 more tests are counted as passed by TestNG but have no method.getName() banner in this log to name individually — Extent reporting is disabled for this run (REPORT_TYPE = null), so there's no independent source to cross-check against."
+  },
+  failed: {
+    title: "Failed — 3 (TestNG)",
+    tests: [],
+    gapNote: "None of the 3 failures TestNG counted have an identifiable name in this log. No test-name banner, exception, or listener marker for any of them appears anywhere in the captured output. They are most likely among the ~14 anonymous onTestStart entries printed during the RC-1 cascade, but that can't be confirmed without turning on Extent reporting for the next run."
+  },
+  configFailed: {
+    title: "Configuration failure — 1 (TestNG)",
+    tests: [
+      {name:"testToNavigateAmenitiesFromDashboardResident", cls:"P2.DashboardTests"}
+    ],
+    gapNote: "This one is confirmed: its @BeforeMethod (pingDriverToKeepSessionAlive → recreateDeadDriver) threw a NullPointerException before the test body ever ran — see RC-1 above."
+  },
+  skipped: {
+    title: "Skipped — 1 (TestNG)",
+    tests: [],
+    gapNote: "Same gap as Failed: TestNG counted 1 skip but no test name is attached to it in this log. Likely part of the same RC-1 cascade — the \"Test ignored\" marker appears once right after the NPE, but the framework doesn't print which method it belongs to."
+  }
+};
+
+function openModal(category){
+  var b = TEST_BUCKETS[category];
+  if(!b) return;
+  document.getElementById('modalTitle').textContent = b.title;
+  var list = document.getElementById('modalList');
+  list.innerHTML = '';
+  b.tests.forEach(function(t){
+    var li = document.createElement('li');
+    var nameSpan = document.createElement('span');
+    nameSpan.textContent = t.name;
+    var clsSpan = document.createElement('span');
+    clsSpan.className = 'cls';
+    clsSpan.textContent = t.cls;
+    li.appendChild(nameSpan);
+    li.appendChild(clsSpan);
+    list.appendChild(li);
+  });
+  if(b.tests.length === 0){
+    var li = document.createElement('li');
+    li.innerHTML = '<span style="color:var(--fg3)">No individually-named tests available for this bucket — see note below.</span>';
+    list.appendChild(li);
+  }
+  var gapEl = document.getElementById('modalGapNote');
+  if(b.gapNote){ gapEl.textContent = b.gapNote; gapEl.style.display = 'block'; }
+  else { gapEl.style.display = 'none'; }
+  document.getElementById('testListModal').classList.add('on');
+}
+function closeModal(){ document.getElementById('testListModal').classList.remove('on'); }
+
+document.querySelectorAll('.tile.clickable').forEach(function(t){
+  t.addEventListener('click', function(){ openModal(t.dataset.category); });
+});
+document.querySelector('#testListModal .close').addEventListener('click', closeModal);
+document.getElementById('testListModal').addEventListener('click', function(e){
+  if(e.target === this) closeModal();
+});
 </script>
 </body>
 </html>
