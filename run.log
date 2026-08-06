@@ -1,0 +1,12 @@
+[TestNG] Running suite: SmokeTestSuite
+com.rp.web.scripts.P1.PaymentsTests.testThatResidentRedirectsToPaymentsFromTopMenu — PASS
+com.rp.web.scripts.P1.PackagesTests.testAddInboundPackageLoftUI — FAIL
+  java.lang.AssertionError: Expected package status 'Ready for Pickup' but found 'Pending'
+    at com.rp.web.scripts.P1.PackagesTests.testAddInboundPackageLoftUI(PackagesTests.java:87)
+  Evidence screenshot: screenshots1/11111111-2222-3333-4444-555555555555.png
+com.rp.web.scripts.P2.AmenitiesTests.testReserveAmenitySlot — SKIP
+  Reason: dependent test testAddInboundPackageLoftUI failed
+
+===============================================
+Passes: 1, Failures: 1, Skips: 1
+===============================================
